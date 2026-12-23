@@ -8,7 +8,7 @@ Status: work in progress for the Cloud9 x JetBrains 2026 hackathon, category 3 (
 
 ## Why
 
-A fan can wait 30 to 45 minutes for a popular indie demo at gamescom ([FirstLook guide](https://firstlook.gg/blog/gamescom-2026-indie-dev-guide)). After that wait, a booth game should not lose the fan's turn to a login, a frozen screen or the previous player's session. First Peek is built around the queue:
+At gamescom 2024 the line for one demo reached an estimated 10 hours by 11:30 a.m. ([Rolling Stone](https://www.rollingstone.com/culture/culture-lists/the-best-worst-and-most-wtf-moments-of-gamescom-2024-1235086804/)). Most booths never see that, but every fan who waits has paid for their turn. A booth game should not lose the fan's turn to a login, a frozen screen or the previous player's session. First Peek is built around the queue:
 
 - **Nothing to type.** The name on the board is picked from word lists, so there is no keyboard, no personal data and nothing rude on the big screen.
 - **Clean reset.** Everything about a player lives in one object that is dropped when the run ends. If a player walks away, the booth returns to the start screen by itself.
