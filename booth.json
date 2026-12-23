@@ -1,0 +1,8 @@
+{
+  "title": "FIRST PEEK",
+  "tagline": "Hold the angle. One button. 75 seconds.",
+  "accent": "#19b5fe",
+  "benchmark": { "label": "House target", "medianMs": 320 },
+  "resultSeconds": 12,
+  "idleSeconds": 12
+}

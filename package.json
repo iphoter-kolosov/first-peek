@@ -1,0 +1,15 @@
+{
+  "name": "first-peek",
+  "version": "0.1.0",
+  "description": "A 75-second angle-holding trainer for event booths. One mouse button, two screens, no internet.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/supervisor.mjs",
+    "server": "node server/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "soak": "node scripts/soak.mjs"
+  }
+}
