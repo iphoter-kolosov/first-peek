@@ -1,5 +1,7 @@
+import { loadConfig, watchBoard } from './backend.js';
+
 const $ = (id) => document.getElementById(id);
-const config = await (await fetch('/api/config')).json();
+const config = await loadConfig();
 $('title').textContent = config.title;
 document.documentElement.style.setProperty('--accent', config.accent);
 
@@ -16,5 +18,4 @@ function draw({ top, latest }) {
   else if (latest) $('note').textContent = `Last run: ${latest.name}, ${latest.score}`;
   else if ($('note').textContent.startsWith('No runs')) $('note').textContent = '';
 }
-// EventSource reconnects by itself after the server restarts.
-new EventSource('/api/stream').onmessage = (e) => draw(JSON.parse(e.data));
+watchBoard(draw);

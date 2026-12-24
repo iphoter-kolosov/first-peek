@@ -16,6 +16,12 @@ At gamescom 2024 the line for one demo reached an estimated 10 hours by 11:30 a.
 - **It restarts itself.** A supervisor replaces the server when it exits or stops answering, and unsent results wait in the browser.
 - **Scores can be checked.** The browser sends the clicks, not the score. The server replays them with the same rules and works out the score itself.
 
+## Play the demo
+
+https://iphoter-kolosov.github.io/first-peek/
+
+Nothing to install. The demo uses the same scoring engine as the booth, but it has no server: today's board lives in the browser that plays it. `npm run demo` builds it into `dist/demo/`, which is published on the `gh-pages` branch.
+
 ## Run it
 
 You need Node.js 20 or newer. There is nothing to install.
@@ -55,6 +61,7 @@ The first version of the rules, server, screens and tests was written on 23 Dece
 | Date | Agent in Air | Task | Accepted | Rejected in review |
 |---|---|---|---|---|
 | 24 Dec 2026 | Codex CLI, GPT-6.3-Astra | Can a power cut during a write lose results or stop the booth? | A torn last line was already handled. Valid JSON that is not a result (`null`, `{}`) could break the board or block the next run: rows are now checked on load, with a failing test first. 19/19 tests pass. | Nothing |
+| 24 Dec 2026 | Codex CLI, GPT-6.3-Astra | A test build judges can play from a link, with nothing to install | A static browser demo (`npm run demo`) with the same scoring engine and a local board; booth behaviour unchanged; 21/21 tests pass. The agent found no browser in the IDE, so a full round was checked in a real browser afterwards, outside Air. | Nothing |
 
 ## Run log
 

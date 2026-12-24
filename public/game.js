@@ -1,3 +1,4 @@
+import { loadConfig, startRetries, pending, abandonRun, saveRun } from './backend.js';
 import { Run, RUN_MS, WORLD, ANGLES, HIT_RADIUS, SLIDE_MS, roundAt } from './engine.js';
 import { callsign } from './callsign.js';
 
@@ -7,7 +8,6 @@ const COLORS = { ink: '#0d1524', wall: '#16223a', slab: '#22324f', edge: '#30456
 const DEFAULTS = { title: 'FIRST PEEK', tagline: '', accent: '#19b5fe', benchmark: null, resultSeconds: 12, idleSeconds: 12 };
 // ?speed=20 is for the endurance test only: it scales the clock, not the rules.
 const SPEED = Number(new URLSearchParams(location.search).get('speed')) || 1;
-const QUEUE = 'first-peek-unsent';
 
 let config = DEFAULTS;
 let state = 'attract';
@@ -98,12 +98,12 @@ function effect(r, t) {
 }
 
 function abandon() {
-  send('/api/abandoned', { id: game.id });
+  abandonRun(game.id);
   attract();
 }
 
 async function finish() {
-  const { id, name, run } = game;
+  const { name, run } = game;
   const local = run.finish();
   const rank = el('p', { className: 'dimmed', textContent: '\u00a0' });
   const b = config.benchmark;
@@ -115,8 +115,8 @@ async function finish() {
     el('p', { textContent: advice(local, gap) }), rank,
     el('button', { textContent: 'Next player', onclick: attract }));
   after(config.resultSeconds, attract);
-  const saved = await send('/api/runs', { id, name, seed: run.seed, clicks: run.clicks });
-  if (saved) rank.textContent = `Place ${saved.rank} today`;
+  const saved = await saveRun(game, local);
+  if (saved) rank.textContent = saved.error ?? `Place ${saved.rank} today`;
 }
 
 function advice(r, gap) {
@@ -127,22 +127,6 @@ function advice(r, gap) {
   return gap <= 0 ? `${-gap} ms faster than the ${config.benchmark.label.toLowerCase()} (${config.benchmark.medianMs} ms).`
     : `${gap} ms behind the ${config.benchmark.label.toLowerCase()} (${config.benchmark.medianMs} ms). Pre-aim closer to the edge.`;
 }
-
-// A result is kept in the browser until the server has confirmed it, so a server restart loses nothing.
-const unsent = () => { try { return JSON.parse(localStorage.getItem(QUEUE)) ?? []; } catch { return []; } };
-const keep = (list) => localStorage.setItem(QUEUE, JSON.stringify(list.slice(-200)));
-async function deliver({ path, body }) {
-  const res = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(4000) });
-  if (res.status >= 500) throw new Error('server');
-  const value = res.ok ? await res.json() : null; // 4xx will never succeed, so it is not retried
-  keep(unsent().filter((i) => i.body.id !== body.id));
-  return value;
-}
-async function send(path, body) {
-  keep([...unsent(), { path, body }]);
-  try { return await deliver({ path, body }); } catch { return null; }
-}
-setInterval(async () => { for (const item of unsent()) try { await deliver(item); } catch { return; } }, 5000);
 
 // ---------- drawing ----------
 function resize() {
@@ -235,9 +219,10 @@ addEventListener('pointerdown', (e) => { if (state === 'play' && e.button === 0)
 for (const type of ['contextmenu', 'dragstart', 'selectstart']) addEventListener(type, (e) => e.preventDefault());
 
 // Read-only view for the endurance test.
-window.firstPeek = { get state() { return state; }, get game() { return game; }, get t() { return game?.run ? runTime() : 0; }, get lastFrame() { return lastFrame; }, get unsent() { return unsent().length; }, get view() { return view; } };
+window.firstPeek = { get state() { return state; }, get game() { return game; }, get t() { return game?.run ? runTime() : 0; }, get lastFrame() { return lastFrame; }, get unsent() { return pending(); }, get view() { return view; } };
 
-try { config = { ...DEFAULTS, ...(await (await fetch('/api/config')).json()) }; } catch { /* the booth still plays with defaults */ }
+startRetries();
+try { config = { ...DEFAULTS, ...(await loadConfig()) }; } catch { /* the booth still plays with defaults */ }
 document.documentElement.style.setProperty('--accent', config.accent);
 resize();
 attract();

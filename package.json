@@ -10,6 +10,7 @@
     "start": "node server/supervisor.mjs",
     "server": "node server/server.mjs",
     "test": "node --test test/*.test.mjs",
-    "soak": "node scripts/soak.mjs"
+    "soak": "node scripts/soak.mjs",
+    "demo": "node scripts/demo.mjs"
   }
 }
