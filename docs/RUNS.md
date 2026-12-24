@@ -2,6 +2,17 @@
 
 Every measured run, newest first. Bots are called bots. A bot run says nothing about whether people enjoy or understand the game.
 
+## 24 December 2026: phone and narrow screens
+
+Found by a review of the published demo: on a 390 px wide phone the result screen lost two of its four numbers past the right edge. Sizes followed the screen height only. Fixed with Claude Code, outside Air; the landscape booth layout is unchanged.
+
+| Check, bot at 10 times speed | Before | After |
+|---|---|---|
+| Screens with text cut off or overlapping, 390 x 844 | result and board | none |
+| Same check at 360 x 640, 768 x 1024, 800 x 800, 844 x 390, 1536 x 864 | not measured | none |
+
+Not tested: a physical phone.
+
 ## 23 December 2026: first version
 
 | Check | Result |

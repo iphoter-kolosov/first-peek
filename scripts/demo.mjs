@@ -20,8 +20,9 @@ for (const [file, link] of [
 }
 
 await appendFile(new URL('style.css', out), `
-footer { position: fixed; bottom: 2.5vh; left: 7vw; font-size: 2.8vh; color: var(--paper); }
-footer a { color: var(--accent); margin-left: 1em; }
+footer { position: fixed; bottom: 2.5vh; left: 7vw; right: 7vw; display: flex; flex-wrap: wrap; gap: 0 1em; font-size: min(2.8vh, 4.2vw); color: var(--paper); }
+footer a { color: var(--accent); }
 .playing footer { display: none; }
-.board footer { left: auto; right: 6vw; }
+.board footer { left: 6vw; right: 6vw; justify-content: flex-end; }
+@media (max-aspect-ratio: 1/1) { .board footer { justify-content: flex-start; } }
 `);
