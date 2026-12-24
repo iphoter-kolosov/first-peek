@@ -62,6 +62,19 @@ test('results survive a restart, and a line cut by a power loss is skipped', asy
   assert.equal(new Store(dataDir).rows.length, 3);
 });
 
+test('JSON garbage cannot break the board or reserve the next run id', async (t) => {
+  const { post, store, dataDir } = await booth(t);
+  await post('/api/runs', run(1));
+  const first = store.rows[0];
+  const next = { ...first, id: run(2).id };
+  appendFileSync(store.file, 'null\n42\n[]\n{}\n' + JSON.stringify({ ...next, score: undefined }));
+  const again = new Store(dataDir);
+  assert.deepEqual(again.top(first.day), [first]);
+  assert.equal(again.skipped, 5);
+  assert.equal(again.add(next), true);
+  assert.deepEqual(new Store(dataDir).rows, [first, next]);
+});
+
 test('the board stream receives a new run', async (t) => {
   const { base, post } = await booth(t);
   const reader = (await fetch(`${base}/api/stream`)).body.getReader();

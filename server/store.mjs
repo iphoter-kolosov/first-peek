@@ -4,7 +4,14 @@ import { join } from 'node:path';
 const pad = (n) => String(n).padStart(2, '0');
 export const localDay = (ms) => { const d = new Date(ms); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 
-// Append-only log, one JSON object per line. A power cut can only damage the last line, and load() skips it.
+function validRow(row) {
+  return typeof row?.id === 'string' && row.id.length > 0 && Number.isFinite(row.ts)
+    && typeof row.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(row.day)
+    && (row.kind === 'abandoned' || (row.kind === 'run' && Number.isFinite(row.score)
+      && (row.medianMs == null || Number.isFinite(row.medianMs))));
+}
+
+// Append-only log, one JSON object per line.
 export class Store {
   constructor(dir) {
     mkdirSync(dir, { recursive: true });
@@ -16,7 +23,10 @@ export class Store {
     const text = readFileSync(this.file, 'utf8');
     for (const line of text.split('\n')) {
       if (!line) continue;
-      try { this.#keep(JSON.parse(line)); } catch { this.skipped++; }
+      let row;
+      try { row = JSON.parse(line); } catch { this.skipped++; continue; }
+      if (validRow(row)) this.#keep(row);
+      else this.skipped++;
     }
     if (text && !text.endsWith('\n')) appendFileSync(this.file, '\n');
   }

@@ -50,7 +50,11 @@ Reaction time is the time from a target's scheduled appearance to the click even
 
 ## Methodology: how we worked in JetBrains Air
 
-Not started yet. The first version of the rules, server, screens and tests was written on 23 December 2026 with Claude Code, outside a JetBrains IDE. The next stage moves to JetBrains Air. This section will list the real sessions: the task, the agent, the cost, what was accepted, and what was rejected in review.
+The first version of the rules, server, screens and tests was written on 23 December 2026 with Claude Code, outside a JetBrains IDE. From 24 December the work moves to JetBrains Air (the Air plugin in IntelliJ IDEA 2026.3.2). Each session is listed here.
+
+| Date | Agent in Air | Task | Accepted | Rejected in review |
+|---|---|---|---|---|
+| 24 Dec 2026 | Codex CLI, GPT-6.3-Astra | Can a power cut during a write lose results or stop the booth? | A torn last line was already handled. Valid JSON that is not a result (`null`, `{}`) could break the board or block the next run: rows are now checked on load, with a failing test first. 19/19 tests pass. | Nothing |
 
 ## Run log
 
