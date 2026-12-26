@@ -8,10 +8,11 @@ const built = file => read('dist/demo/' + file);
 
 test('demo uses the booth engine and config with relative URLs only', () => {
   assert.equal(built('engine.js'), read('public/engine.js'));
+  assert.equal(built('sound.js'), read('public/sound.js'));
   assert.equal(built('booth.json'), read('booth.json'));
   assert.match(built('index.html'), /Demo.*Scores stay in this browser.*href="board.html"/);
   assert.match(built('board.html'), /href="index.html"/);
-  for (const file of ['index.html', 'board.html', 'game.js', 'board.js', 'backend.js', 'engine.js', 'callsign.js', 'style.css']) {
+  for (const file of ['index.html', 'board.html', 'game.js', 'board.js', 'backend.js', 'engine.js', 'callsign.js', 'sound.js', 'style.css']) {
     assert.doesNotMatch(built(file), /EventSource|\/api\/|(?:src=|href=|from |fetch\(|url\()["']?(?:\/|https?:)/);
   }
 });

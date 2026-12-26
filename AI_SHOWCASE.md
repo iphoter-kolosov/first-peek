@@ -14,6 +14,10 @@ In JetBrains Air (plugin in IntelliJ IDEA 2026.3.2), Codex CLI was asked whether
 
 Codex built the static browser demo with the same scoring engine; 21 of 21 tests passed. It could not find a browser inside the IDE and checked the round with a simulated screen in Node.js. A scripted player then ran a full round in a real browser outside Air, on the published page.
 
+## 4. Air session: the booth was silent
+
+A review of our demo video pointed out that hits and penalties made no sound. Codex wrote a test that failed because there was no sound module, then added short synthesized cues with no audio files. Scoring and the rules file did not change. Its sandbox could not open the local port that the server tests need, so the full suite (24 of 24) was run afterwards, outside Air.
+
 ## What we keep
 
 - Ask about one way the booth can fail, not for a general review.

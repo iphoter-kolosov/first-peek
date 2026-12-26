@@ -4,7 +4,7 @@ const root = new URL('../', import.meta.url);
 const out = new URL('dist/demo/', root);
 await mkdir(out, { recursive: true });
 
-for (const file of ['engine.js', 'callsign.js', 'game.js', 'board.js', 'style.css']) {
+for (const file of ['engine.js', 'callsign.js', 'sound.js', 'game.js', 'board.js', 'style.css']) {
   await copyFile(new URL('public/' + file, root), new URL(file, out));
 }
 await copyFile(new URL('booth.json', root), new URL('booth.json', out));

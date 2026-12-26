@@ -62,6 +62,7 @@ The first version of the rules, server, screens and tests was written on 23 Dece
 |---|---|---|---|---|
 | 24 Dec 2026 | Codex CLI, GPT-6.3-Astra | Can a power cut during a write lose results or stop the booth? | A torn last line was already handled. Valid JSON that is not a result (`null`, `{}`) could break the board or block the next run: rows are now checked on load, with a failing test first. 19/19 tests pass. | Nothing |
 | 24 Dec 2026 | Codex CLI, GPT-6.3-Astra | A test build judges can play from a link, with nothing to install | A static browser demo (`npm run demo`) with the same scoring engine and a local board; booth behaviour unchanged; 21/21 tests pass. The agent found no browser in the IDE, so a full round was checked in a real browser afterwards, outside Air. | Nothing |
+| 26 Dec 2026 | Codex CLI, GPT-6.3-Astra | Players get no sound feedback | Synthesized cues (hit, friendly hit, too early, good hold, finish) with no audio files; a failing test first; the demo build includes them. The agent's sandbox could not open the local port for the server tests, so the full suite (24/24) was run afterwards, outside Air. | Nothing |
 
 ## Run log
 
