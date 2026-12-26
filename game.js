@@ -1,9 +1,11 @@
 import { loadConfig, startRetries, pending, abandonRun, saveRun } from './backend.js';
 import { Run, RUN_MS, WORLD, ANGLES, HIT_RADIUS, SLIDE_MS, roundAt } from './engine.js';
 import { callsign } from './callsign.js';
+import { createPlayer } from './sound.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('stage'), ctx = canvas.getContext('2d'), panel = $('panel');
+const sound = createPlayer();
 const COLORS = { ink: '#0d1524', wall: '#16223a', slab: '#22324f', edge: '#30456b', floor: '#111b2e', paper: '#f3eee3', hot: '#ff6a3d', calm: '#7fd6b0' };
 const DEFAULTS = { title: 'FIRST PEEK', tagline: '', accent: '#19b5fe', benchmark: null, resultSeconds: 12, idleSeconds: 12 };
 // ?speed=20 is for the endurance test only: it scales the clock, not the rules.
@@ -68,6 +70,7 @@ function brief() {
 }
 
 function countdown() {
+  sound.enable();
   let n = 3;
   const big = el('div', { className: 'big' });
   show('countdown', big);
@@ -93,6 +96,7 @@ function fire(e) {
 
 const TEXT = { early: 'Too early', wide: 'Off target', friendlyHit: 'Friendly!', missed: 'Too slow', held: 'Good hold' };
 function effect(r, t) {
+  sound.play(r.type);
   const at = r.p ?? r;
   game.effects.push({ t, x: at.x, y: at.y, type: r.type, text: r.type === 'hit' ? `${r.ms} ms` : TEXT[r.type], points: r.points });
 }
@@ -105,6 +109,7 @@ function abandon() {
 async function finish() {
   const { name, run } = game;
   const local = run.finish();
+  sound.play('finish');
   const rank = el('p', { className: 'dimmed', textContent: '\u00a0' });
   const b = config.benchmark;
   const gap = b && local.medianMs != null ? local.medianMs - b.medianMs : null;
